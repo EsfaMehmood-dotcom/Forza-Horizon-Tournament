@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forza Horizon 5 - Sign Up</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+    <div class="logo">HORIZON FESTIVAL</div>
+    <nav>
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="menu.html" class="nav-link">Game Menu</a>
+        <a href="schedule.html" class="nav-link">Schedule</a>
+        <a href="players.html" class="nav-link">Drivers</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+        <a href="signup.html" class="nav-link">Sign Up</a>
+        <a href="login.html" class="nav-link">Login</a>
+        <a href="leaderboard.html" class="nav-link">Leaderboard</a>
+        <a href="tournament.html" class="nav-link">Tournament</a>
+        <a href="settings.html" class="nav-link">Settings</a>
+        <a href="admin.html" class="nav-link">Admin Panel</a>
+       
+    </nav>
+</header>
+
+    <h1 class="main-title">JOIN THE DRIVERS CLUB</h1>
+
+    <div class="menu-container signup-container">
+        <form id="signupForm" novalidate>
+            
+            <div class="form-group">
+                <input type="text" id="firstName" placeholder="FIRST NAME">
+                <div class="error-msg" id="fnError"></div>
+            </div>
+
+            <div class="form-group">
+                <input type="text" id="lastName" placeholder="LAST NAME">
+                <div class="error-msg" id="lnError"></div>
+            </div>
+
+            <div class="form-group">
+                <input type="number" id="age" placeholder="AGE">
+                <div class="error-msg" id="ageError"></div>
+            </div>
+
+            <div class="form-group">
+                <input type="email" id="email" placeholder="EMAIL ADDRESS">
+                <div class="error-msg" id="emailError"></div>
+            </div>
+
+            <div class="form-group">
+                <input type="password" id="password" placeholder="PASSWORD">
+                <div class="error-msg" id="passError"></div>
+                <div class="strength-wrapper">
+                    <div class="strength-bar" id="strengthBar"></div>
+                </div>
+                <div id="strengthText" style="font-size: 11px; margin-top: 4px; text-align: left;"></div>
+            </div>
+
+            <div class="form-group">
+                <input type="password" id="confirmPassword" placeholder="CONFIRM PASSWORD">
+                <div class="error-msg" id="confirmError"></div>
+            </div>
+
+            <button type="submit" class="btn next form-submit-btn">CREATE ACCOUNT</button>
+            <p style="font-size: 13px; margin-top: 15px;">Already registered? <a href="login.html" style="color: #00f0ff;">Login here</a></p>
+        </form>
+    </div>
+
+    <script>
+        const form = document.getElementById('signupForm');
+        const passwordInput = document.getElementById('password');
+        const emailInput = document.getElementById('email');
+
+        // Real-time Password Strength Check
+        passwordInput.addEventListener('input', () => {
+            const val = passwordInput.value;
+            const bar = document.getElementById('strengthBar');
+            const txt = document.getElementById('strengthText');
+            let score = 0;
+
+            if (val.length >= 8) score++;
+            if (/[A-Z]/.test(val)) score++;
+            if (/[a-z]/.test(val)) score++;
+            if (/[0-9]/.test(val)) score++;
+            if (/[@$!%*?&#]/.test(val)) score++;
+
+            if(val.length === 0) {
+                bar.style.width = '0%';
+                txt.innerText = '';
+            } else if (score <= 2) {
+                bar.style.width = '33%';
+                bar.style.backgroundColor = '#ff0055'; // Weak - Pink/Red
+                txt.innerText = 'Strength: Weak';
+                txt.style.color = '#ff0055';
+            } else if (score <= 4) {
+                bar.style.width = '66%';
+                bar.style.backgroundColor = '#ffaa00'; // Medium - Orange
+                txt.innerText = 'Strength: Medium';
+                txt.style.color = '#ffaa00';
+            } else {
+                bar.style.width = '100%';
+                bar.style.backgroundColor = '#00ff66'; // Strong - Green
+                txt.innerText = 'Strength: Strong! Ready to race.';
+                txt.style.color = '#00ff66';
+            }
+        });
+
+        // Form Submit Validation
+        form.addEventListener('submit', function(event) {
+            event.preventDefault(); // Stop submission
+            let isValid = true;
+
+            // Clear previous errors
+            document.querySelectorAll('.error-msg').forEach(e => e.innerText = '');
+
+            // 1. First Name Validation
+            const fn = document.getElementById('firstName').value.trim();
+            if (!fn) {
+                document.getElementById('fnError').innerText = '❌ First Name is required';
+                isValid = false;
+            }
+
+            // 2. Last Name Validation
+            const ln = document.getElementById('lastName').value.trim();
+            if (!ln) {
+                document.getElementById('lnError').innerText = '❌ Last Name is required';
+                isValid = false;
+            }
+
+            // 3. Age Validation
+            const age = document.getElementById('age').value.trim();
+            if (!age) {
+                document.getElementById('ageError').innerText = '❌ Age is required';
+                isValid = false;
+            }
+
+            // 4. Email Validation with RegEx
+            const email = emailInput.value.trim();
+            const emailRegEx = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            const emailErr = document.getElementById('emailError');
+            if (!email) {
+                emailErr.innerText = '❌ Email is required';
+                isValid = false;
+            } else if (!emailRegEx.test(email)) {
+                emailErr.innerText = '❌ Invalid Email Format';
+                emailErr.style.color = '#ff0055';
+                isValid = false;
+            } else {
+                emailErr.innerText = '✔️ Valid Email';
+                emailErr.style.color = '#00ff66';
+            }
+
+            // 5. Password Criteria Validation
+            const pass = passwordInput.value;
+            const passErr = document.getElementById('passError');
+            const passRegEx = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&#])[A-Za-z]\d(?=.*[@$!%*?&#]){8,}$/;
+            
+            // Checking step-by-step for clear teacher reports
+            if (!pass) {
+                passErr.innerText = '❌ Password is required';
+                isValid = false;
+            } else if (pass.length < 8) {
+                passErr.innerText = '❌ Minimum 8 characters required';
+                isValid = false;
+            } else if (!/[A-Z]/.test(pass)) {
+                passErr.innerText = '❌ At least 1 uppercase letter required';
+                isValid = false;
+            } else if (!/[a-z]/.test(pass)) {
+                passErr.innerText = '❌ At least 1 lowercase letter required';
+                isValid = false;
+            } else if (!/[0-9]/.test(pass)) {
+                passErr.innerText = '❌ At least 1 number required';
+                isValid = false;
+            } else if (!/[@$!%*?&#]/.test(pass)) {
+                passErr.innerText = '❌ At least 1 special character required';
+                isValid = false;
+            }
+
+            // 6. Confirm Password Validation
+            const cPass = document.getElementById('confirmPassword').value;
+            if (!cPass) {
+                document.getElementById('confirmError').innerText = '❌ Please confirm your password';
+                isValid = false;
+            } else if (pass !== cPass) {
+                document.getElementById('confirmError').innerText = '❌ Passwords do not match';
+                isValid = false;
+            }
+
+            // Global Success Alert
+            if (isValid) {
+                alert('🎉 Driver Registered Successfully! Welcome to Horizon Festival.');
+                form.reset();
+                document.getElementById('strengthBar').style.width = '0%';
+                document.getElementById('strengthText').innerText = '';
+                window.location.href = "login.html"; // Takes them to login page
+            }
+        });
+    </script>
+     <script src="theme.js"></script>
+
+</body>
+</html>

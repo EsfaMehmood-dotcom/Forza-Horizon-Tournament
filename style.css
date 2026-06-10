@@ -1,0 +1,772 @@
+/* --- Task 10: Dynamic Theme Variables Architecture --- */
+:root {
+    /* Default Cyber Dark Mode */
+    --bg-overlay: rgba(10, 10, 15, 0.75);
+    --card-bg: rgba(255, 255, 255, 0.04);
+    --main-text: #ffffff;
+    --sub-text: rgba(255, 255, 255, 0.6);
+    --border-color: rgba(255, 255, 255, 0.08);
+    --input-bg: rgba(255, 255, 255, 0.05);
+}
+
+/* Light Mode Overrides (Applied dynamically via JS) */
+body.light-theme {
+    --bg-overlay: rgba(245, 245, 250, 0.85);
+    --card-bg: rgba(0, 0, 0, 0.05);
+    --main-text: #12121c;
+    --sub-text: rgba(0, 0, 0, 0.65);
+    --border-color: rgba(0, 0, 0, 0.12);
+    --input-bg: rgba(0, 0, 0, 0.04);
+}
+
+/* --- Dynamic Assignments to Existing Component Selectors --- */
+body {
+    color: var(--main-text) !important;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+.menu-container, .form-container, .table-container, .filter-panel {
+    background: var(--bg-overlay) !important;
+    border-color: var(--border-color) !important;
+    color: var(--main-text) !important;
+}
+
+.player-card, .participant-item-card {
+    background: var(--card-bg) !important;
+    border-color: var(--border-color) !important;
+    color: var(--main-text) !important;
+}
+
+.form-group input, .form-container input, .filter-panel select {
+    background: var(--input-bg) !important;
+    color: var(--main-text) !important;
+    border-color: var(--border-color) !important;
+}
+
+.main-title {
+    color: var(--main-text) !important;
+}
+
+/* Theme Toggle Button Style */
+.theme-toggle-btn {
+    background: transparent;
+    border: 1px solid #00f0ff;
+    color: #00f0ff;
+    padding: 6px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    transition: all 0.2s ease;
+    margin-left: 15px;
+}
+.theme-toggle-btn:hover {
+    background: #00f0ff;
+    color: #12121c;
+    box-shadow: 0 0 10px #00f0ff;
+}
+body.light-theme .theme-toggle-btn {
+    border-color: #ff0055;
+    color: #ff0055;
+}
+body.light-theme .theme-toggle-btn:hover {
+    background: #ff0055;
+    color: #ffffff;
+    box-shadow: 0 0 10px #ff0055;
+}/* --- Global Reset & Background --- */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: linear-gradient(rgba(10, 10, 15, 0.65), rgba(10, 10, 15, 0.85)), url('images/background.png') no-repeat center center/cover;
+    background-attachment: fixed;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #ffffff;
+    overflow-x: hidden;
+}
+/* --- Typography --- */
+.main-title {
+    text-align: center;
+    color: #ffffff;
+    font-size: 54px;
+    font-weight: 900;
+    letter-spacing: 4px;
+    margin-top: 40px;
+    margin-bottom: 20px;
+    text-shadow: 0 0 15px #ff0055, 0 0 30px #ff0055;
+    text-transform: uppercase;
+}
+
+/* --- Glassmorphism Containers --- */
+.container {
+    width: 90%;
+    max-width: 750px;
+    padding: 30px;
+    background: rgba(18, 18, 24, 0.75);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 24px;
+    border: 1px solid rgba(255, 0, 85, 0.2);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7);
+}
+
+.box {
+    background: rgba(255, 255, 255, 0.04); 
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 16px;
+    border-left: 5px solid #00f0ff;
+    transition: all 0.3s ease;
+}
+
+.box:hover {
+    background: rgba(255, 255, 255, 0.08);
+    transform: translateX(5px);
+    border-left: 5px solid #ff0055;
+}
+
+.prompt-box {
+    border-left: 5px solid #ff0055;
+    background: rgba(255, 0, 85, 0.05);
+}
+
+.box h2 {
+    margin-top: 0;
+    font-size: 18px;
+    letter-spacing: 1px;
+    color: #00f0ff;
+    text-transform: uppercase;
+}
+
+.prompt-box h2 {
+    color: #ff0055;
+}
+
+.box p {
+    color: #d1d1e0;
+    line-height: 1.6;
+    font-size: 15px;
+    margin-bottom: 0;
+}
+
+.prompt-text {
+    color: #ffb3cc !important;
+}
+
+/* --- Professional Gaming Buttons --- */
+.buttons {
+    text-align: center;
+    margin-top: 25px;
+    margin-bottom: 40px;
+}
+
+.btn {
+    padding: 14px 28px;
+    margin: 10px;
+    border: none;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+    text-transform: uppercase;
+}
+
+.next, .load, .settings {
+    background: linear-gradient(135deg, #ff0055, #ff5500);
+    box-shadow: 0 0 15px rgba(255, 0, 85, 0.4);
+}
+
+.exit, .back {
+    background: linear-gradient(135deg, #23232e, #141419);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 240, 255, 0.5);
+}
+
+.next:hover, .load:hover, .settings:hover {
+    background: linear-gradient(135deg, #ff1a75, #ff7326);
+}
+
+.exit:hover, .back:hover {
+    background: #ffffff;
+    color: #121212;
+    border-color: #ffffff;
+}
+
+/* --- Task 2: Game Menu Styling --- */
+.menu-bg {
+    background: linear-gradient(rgba(10, 10, 15, 0.75), rgba(10, 10, 15, 0.9)), url('images/background.png') no-repeat center center/cover;
+    justify-content: center;
+    align-items: center;
+}
+
+.menu-container {
+    width: 90%;
+    max-width: 400px;
+    padding: 40px;
+    background: rgba(15, 15, 20, 0.85);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-radius: 24px;
+    border: 1px solid rgba(0, 240, 255, 0.2);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+    text-align: center;
+}
+
+.menu-title {
+    color: #ffffff;
+    font-size: 36px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    margin-bottom: 30px;
+    text-shadow: 0 0 15px #00f0ff;
+}
+
+/* Inputs styling */
+.menu-container input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px;
+    margin: 12px 0;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.06);
+    font-size: 15px;
+    color: white;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.menu-container input:focus {
+    outline: none;
+    border-color: #00f0ff;
+    background: rgba(0, 240, 255, 0.05);
+    box-shadow: 0 0 10px rgba(0, 240, 255, 0.2);
+}
+
+.menu-container input::placeholder {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.menu-buttons {
+    margin-top: 25px;
+    display: flex;
+    flex-direction: column;
+}
+
+.menu-buttons .btn {
+    margin: 8px 0;
+}
+/* --- 1. Global Navigation Bar Styles --- */
+.navbar {
+    width: 100%;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    background: rgba(10, 10, 15, 0.6); /* Translucent dark background */
+    backdrop-filter: blur(12px);       /* Beautiful glass blur effect over the car image */
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 0, 85, 0.25); /* Premium neon line under navbar */
+    position: absolute;                /* Positioned over the background image */
+    top: 0;
+    left: 0;
+    z-index: 1000;
+}
+
+/* Menu background alignment tweak */
+.menu-bg {
+    position: relative;
+    justify-content: center;
+    align-items: center;
+    padding-top: 80px; /* Gives room so content doesn't hide behind navbar */
+    box-sizing: border-box;
+}
+.logo {
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: #ffffff;
+    text-shadow: 0 0 10px #ff0055;
+}
+
+.navbar nav a {
+    color: #d1d1e0;
+    text-decoration: none;
+    margin-left: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    padding: 6px 12px;
+    border-radius: 6px;
+}
+
+.navbar nav a:hover, .navbar nav a.active {
+    color: #00f0ff;
+    background: rgba(0, 240, 255, 0.1);
+    text-shadow: 0 0 8px #00f0ff;
+}
+
+/* --- 2. Schedule Table Custom Styles --- */
+.table-container {
+    max-width: 850px !important;
+    overflow-x: auto;
+}
+
+.schedule-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    text-align: left;
+}
+
+.schedule-table th {
+    background: rgba(255, 0, 85, 0.15);
+    color: #ff0055;
+    padding: 15px;
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border-bottom: 2px solid #ff0055;
+}
+
+.schedule-table td {
+    padding: 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 14px;
+    color: #e2e2e9;
+}
+
+.schedule-table tr:hover {
+    background: rgba(255, 255, 255, 0.03);
+}
+
+/* Highlight Row styling */
+.final-match-row {
+    background: rgba(0, 240, 255, 0.1) !important;
+    border: 2px solid #00f0ff;
+}
+
+.final-match-row td {
+    color: #00f0ff !important;
+    font-weight: 700;
+}
+
+.status-live { color: #00ff66; font-weight: bold; }
+.status-upcoming { color: #ffaa00; }
+.status-final { color: #00f0ff; text-shadow: 0 0 5px #00f0ff; }
+
+/* --- 3. Players 3x3 Grid Custom Styles --- */
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    width: 90%;
+    max-width: 950px;
+    margin: 20px auto 50px auto;
+}
+
+.player-card {
+    background: rgba(18, 18, 24, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 25px 15px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+}
+
+.card-img-holder {
+    font-size: 45px;
+    background: rgba(255, 255, 255, 0.05);
+    width: 80px;
+    height: 80px;
+    line-height: 80px;
+    border-radius: 50%;
+    margin: 0 auto 15px auto;
+    border: 2px solid rgba(0, 240, 255, 0.3);
+}
+
+.player-card h3 {
+    margin: 10px 0 5px 0;
+    color: #ffffff;
+    font-size: 18px;
+    letter-spacing: 0.5px;
+}
+
+.player-card .rank {
+    color: #ff0055;
+    font-weight: 700;
+    margin: 0;
+}
+
+/* Hover Effect Scale + Neon Shadow */
+.player-card:hover {
+    transform: translateY(-8px) scale(1.03);
+    border-color: #ff0055;
+    box-shadow: 0 10px 25px rgba(255, 0, 85, 0.4);
+}
+
+/* --- 4. Form Custom Styles --- */
+.form-container {
+    max-width: 500px !important;
+}
+
+.form-select, .form-container textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px;
+    margin: 12px 0;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(15, 15, 20, 0.9);
+    font-size: 14px;
+    color: white;
+    transition: all 0.3s ease;
+    font-family: inherit;
+}
+
+.form-select option {
+    background: #121212;
+    color: white;
+}
+
+.form-select:focus, .form-container textarea:focus {
+    outline: none;
+    border-color: #00f0ff;
+    background: rgba(0, 240, 255, 0.05);
+}
+
+.form-submit-btn {
+    width: 100%;
+    margin: 15px 0 0 0 !important;
+}
+/* --- Task 4 Extra Custom Layout Forms --- */
+.signup-container {
+    max-width: 460px !important;
+    margin-bottom: 50px;
+}
+
+.form-group {
+    width: 100%;
+    position: relative;
+    margin-bottom: 15px;
+}
+
+.form-group input {
+    margin: 4px 0 !important; /* overrides previous margins */
+}
+
+/* Custom error message texts under fields */
+.error-msg {
+    color: #ff0055;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: left;
+    padding-left: 5px;
+    min-height: 15px;
+    margin-top: 2px;
+}
+
+/* Password strength container line */
+.strength-wrapper {
+    background: rgba(255, 255, 255, 0.1);
+    height: 6px;
+    width: 100%;
+    border-radius: 4px;
+    margin-top: 6px;
+    overflow: hidden;
+}
+
+.strength-bar {
+    height: 100%;
+    width: 0%;
+    transition: width 0.4s ease, background-color 0.4s ease;
+}
+
+/* Eye Emoji Show/Hide Alignment */
+.pass-wrapper {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.eye-emoji {
+    position: absolute;
+    right: 15px;
+    top: 16px;
+    font-size: 20px;
+    cursor: pointer;
+    user-select: none;
+    z-index: 5;
+}
+/* --- Task 5: Leaderboard Specific Styles --- */
+.format-leaderboard th {
+    background: rgba(0, 240, 255, 0.15) !important;
+    color: #00f0ff !important;
+    border-bottom: 2px solid #00f0ff !important;
+}
+
+/* Premium Highlight for the Driver on Top */
+.top-player-row {
+    background: linear-gradient(90deg, rgba(255, 0, 85, 0.2), rgba(255, 85, 0, 0.05)) !important;
+    border-left: 5px solid #ff0055;
+    animation: pulseGlow 2s infinite alternate;
+}
+
+.top-player-row td {
+    color: #ffffff !important;
+    font-size: 16px !important;
+    font-weight: bold;
+    text-shadow: 0 0 10px rgba(255, 0, 85, 0.6);
+}
+
+.top-player-row td:first-child {
+    color: #ffaa00 !important; /* Golden Rank font for Winner */
+}
+
+/* Score badges stylings */
+.score-badge {
+    background: rgba(255, 255, 255, 0.08);
+    padding: 4px 10px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    font-family: monospace;
+    font-size: 14px;
+}
+
+.top-player-row .score-badge {
+    background: rgba(255, 0, 85, 0.2);
+    border-color: #ff0055;
+}
+
+@keyframes pulseGlow {
+    0% { box-shadow: inset 0 0 5px rgba(255, 0, 85, 0.2); }
+    100% { box-shadow: inset 0 0 15px rgba(255, 0, 85, 0.4); }
+}
+/* --- Task 6: Tournament System Custom CSS Visuals --- */
+.stats-counter {
+    background: rgba(255, 0, 85, 0.1);
+    border: 1px solid rgba(255, 0, 85, 0.3);
+    padding: 12px;
+    border-radius: 12px;
+    text-align: center;
+    font-weight: bold;
+    letter-spacing: 1px;
+    font-size: 14px;
+    color: #ffffff;
+    margin-bottom: 25px;
+}
+
+#totalCount {
+    color: #ff0055;
+    font-size: 18px;
+    text-shadow: 0 0 10px #ff0055;
+}
+
+.list-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.participant-item-card {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 15px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.participant-item-card:hover {
+    background: rgba(255, 0, 85, 0.08);
+    border-color: #ff0055;
+    transform: scale(1.01);
+}
+
+.slot-badge {
+    background: rgba(0, 240, 255, 0.15);
+    color: #00f0ff;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 13px;
+    font-family: monospace;
+}
+
+.driver-info {
+    flex-grow: 1;
+    margin-left: 15px;
+    text-align: left;
+    font-size: 14px;
+    color: #e2e2e9;
+}
+
+.delete-icon {
+    opacity: 0.3;
+    transition: opacity 0.2s ease;
+    font-size: 14px;
+}
+
+.participant-item-card:hover .delete-icon {
+    opacity: 1;
+}
+/* --- Task 9: Real-time Flipping Engine Layouts --- */
+.filter-panel {
+    background: rgba(10, 10, 15, 0.7) !important;
+    border: 1px solid rgba(0, 240, 255, 0.2) !important;
+    box-shadow: 0 0 20px rgba(0, 240, 255, 0.05);
+}
+
+/* Diamond Badge Configuration */
+.diamond-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: linear-gradient(135deg, #00f0ff, #ffffff);
+    color: #12121c;
+    font-size: 10px;
+    font-weight: 900;
+    padding: 3px 8px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+    box-shadow: 0 0 10px #00f0ff;
+    border: 1px solid #ffffff;
+}
+
+/* 3D Flip Mechanics Setup */
+.flip-card {
+    background-color: transparent;
+    width: 100%;
+    height: 260px;
+    perspective: 1000px; /* Crucial for 3D depth effect */
+}
+
+.flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-style: preserve-3d;
+}
+
+/* Flip action execution when hovering cards */
+.flip-card:hover .flip-card-inner {
+    transform: rotateY(180deg);
+}
+
+.flip-card-front, .flip-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden; /* Hides reverse layer visibility */
+    box-sizing: border-box;
+    margin: 0 !important;
+}
+
+.flip-card-front {
+    background: rgba(18, 18, 24, 0.85);
+    color: white;
+}
+
+.flip-card-back {
+    background: linear-gradient(145deg, #12121c, #1a0010);
+    color: white;
+    transform: rotateY(180deg); /* Pre-rotated back profile */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-color: #00f0ff;
+    box-shadow: 0 0 20px rgba(0, 240, 255, 0.2);
+}
+/* --- Task 10: Final Core Configuration Variables --- */
+:root {
+    --bg-image: linear-gradient(rgba(10, 10, 15, 0.45), rgba(10, 10, 15, 0.85)), url('images/background.png');
+    --bg-overlay: rgba(18, 18, 28, 0.75);
+    --card-bg: rgba(255, 255, 255, 0.04);
+    --main-text: #ffffff;
+    --sub-text: rgba(255, 255, 255, 0.5);
+    --border-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Light Mode Core Architecture (Matching your provided mockup screen) */
+body.light-theme {
+    --bg-image: linear-gradient(rgba(240, 240, 248, 0.9), rgba(245, 245, 252, 0.95)), url('images/background.png');
+    --bg-overlay: rgba(255, 255, 255, 0.9);
+    --card-bg: rgba(0, 0, 0, 0.03);
+    --main-text: #1a1a2e;
+    --sub-text: rgba(0, 0, 0, 0.6);
+    --border-color: rgba(0, 0, 0, 0.08);
+}
+
+/* Enforcing Dynamic Root Values */
+body {
+    background: var(--bg-image) no-repeat center center/cover fixed !important;
+    color: var(--main-text) !important;
+    transition: background 0.4s ease, color 0.4s ease;
+}
+
+/* Settings Mockup Giant Glowing Button Element Structural Stylings */
+.mainframe-toggle-btn {
+    background: transparent;
+    border: 2px solid #00f0ff;
+    color: #00f0ff;
+    padding: 14px 24px;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(0, 240, 255, 0.3);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    white-space: nowrap;
+}
+
+.mainframe-toggle-btn:hover {
+    background: #00f0ff;
+    color: #12121c;
+    box-shadow: 0 0 25px #00f0ff;
+}
+
+/* State transformation adjustment rule when light mode triggers */
+.mainframe-toggle-btn.active-light-btn {
+    border-color: #ff0055;
+    color: #ff0055;
+    box-shadow: 0 0 15px rgba(255, 0, 85, 0.2);
+}
+
+.mainframe-toggle-btn.active-light-btn:hover {
+    background: #ff0055;
+    color: #ffffff;
+    box-shadow: 0 0 25px #ff0055;
+}
+/* Adding safety breathing clearance below fixed headers globally */
+body {
+    padding-top: 100px !important; /* Forces all main content containers downward */
+}
+
+/* Ensuring main titles don't crash into headers */
+.main-title, h1 {
+    margin-top: 20px !important;
+    margin-bottom: 30px !important;
+}

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fantasy Quest Arena - Admin Control Panel</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Global CSS structural spacing overrides */
+        body {
+            padding-top: 130px !important;
+        }
+        .main-title {
+            margin-top: 10px !important;
+            margin-bottom: 25px !important;
+        }
+        /* Custom layout engine forcing the table box to stretch cleanly */
+        .admin-wide-container {
+            max-width: 1200px !important;
+            width: 90% !important;
+            margin: 30px auto !important;
+            padding: 25px !important;
+            background: rgba(20, 20, 25, 0.85) !important;
+            border-radius: 16px !important;
+            border: 1px solid rgba(255, 255, 255, 0.08) !important;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5) !important;
+            backdrop-filter: blur(12px) !important;
+        }
+        /* Style fixes for internal columns to secure spacing */
+        th, td {
+            padding: 14px 12px !important;
+            font-size: 14px !important;
+            white-space: nowrap !important;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+    <div class="logo">HORIZON FESTIVAL</div>
+    <nav>
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="menu.html" class="nav-link">Game Menu</a>
+        <a href="schedule.html" class="nav-link">Schedule</a>
+        <a href="players.html" class="nav-link">Drivers</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+        <a href="signup.html" class="nav-link">Sign Up</a>
+        <a href="login.html" class="nav-link">Login</a>
+        <a href="leaderboard.html" class="nav-link">Leaderboard</a>
+        <a href="tournament.html" class="nav-link">Tournament</a>
+        <a href="settings.html" class="nav-link">Settings</a>
+        <a href="admin.html" class="nav-link">Admin Panel</a>
+       
+    </nav>
+</header>
+
+    <h1 class="main-title">ADMIN CONTROL MATRIX</h1>
+
+    <div class="admin-wide-container">
+        <h3 style="color: #00f0ff; margin-top:0; letter-spacing: 2px; font-size: 18px;">LIVE TOURNAMENT DATABASE (CRUD)</h3>
+        <hr style="border-color: rgba(255,255,255,0.05); margin-bottom: 20px;">
+
+        <div style="width: 100%; overflow-x: visible;">
+            <table style="width:100%; border-collapse: collapse; text-align: left; color: white; font-family: sans-serif;">
+                <thead>
+                    <tr style="background: rgba(255,0,85,0.15); color: #ff0055; text-transform: uppercase;">
+                        <th style="border-bottom: 2px solid #ff0055;">Player Name</th>
+                        <th style="border-bottom: 2px solid #ff0055;">Character ID</th>
+                        <th style="border-bottom: 2px solid #ff0055;">Team Profile</th>
+                        <th style="border-bottom: 2px solid #ff0055;">Gateway</th>
+                        <th style="border-bottom: 2px solid #ff0055;">Status</th>
+                        <th style="border-bottom: 2px solid #ff0055; text-align:center;">Database Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="adminTableBody">
+                    </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="theme.js"></script>
+    <script>
+        const API_URL = "http://localhost:3000/api/tournaments";
+
+        document.addEventListener("DOMContentLoaded", fetchMongoRecords);
+
+        function fetchMongoRecords() {
+            fetch(API_URL)
+            .then(res => res.json())
+            .then(data => {
+                const tbody = document.getElementById("adminTableBody");
+                tbody.innerHTML = "";
+                
+                if(data.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:30px; color:rgba(255,255,255,0.4);">No records currently inside MongoDB cluster.</td></tr>`;
+                    return;
+                }
+
+                data.forEach(item => {
+                    tbody.innerHTML += `
+                        <tr style="border-bottom: 1px solid rgba(255,255,255,0.06); background: rgba(0,0,0,0.15);">
+                            <td style="font-weight:bold; color: #fff;">${item.name}</td>
+                            <td style="color:#ddd;">${item.gameId}</td>
+                            <td style="color:#ff0055; font-weight:bold;">${item.teamName}</td>
+                            <td style="color:#00f0ff;">${item.paymentMethod}</td>
+                            <td><span style="background:#00ff66; color:black; padding:3px 8px; border-radius:4px; font-size:11px; font-weight:bold;">${item.paymentStatus}</span></td>
+                            <td style="text-align:center;">
+                                <button onclick="triggerUpdateSequence('${item._id}', '${item.name}', '${item.gameId}', '${item.teamName}')" style="background:#00f0ff; color:black; border:none; padding:6px 14px; margin-right:6px; cursor:pointer; font-weight:bold; border-radius:4px; transition: 0.2s;">UPDATE</button>
+                                <button onclick="triggerDeleteSequence('${item._id}')" style="background:#ff0055; color:white; border:none; padding:6px 14px; cursor:pointer; font-weight:bold; border-radius:4px; transition: 0.2s;">DELETE</button>
+                            </td>
+                        </tr>
+                    `;
+                });
+            })
+            .catch(err => console.error("Express connection error:", err));
+        }
+
+        function triggerUpdateSequence(id, currentName, currentId, currentTeam) {
+            const updatedName = prompt("Edit Player Identity Name:", currentName);
+            const updatedGameId = prompt("Edit In-Game Character Token ID:", currentId);
+            const updatedTeam = prompt("Edit Tournament Registered Team:", currentTeam);
+
+            if(!updatedName || !updatedGameId || !updatedTeam) return;
+
+            fetch(`${API_URL}/${id}`, {
+                method: "PUT",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ name: updatedName, gameId: updatedGameId, teamName: updatedTeam })
+            })
+            .then(res => res.json())
+            .then(data => {
+                alert(data.message);
+                fetchMongoRecords();
+            });
+        }
+
+        function triggerDeleteSequence(id) {
+            if(confirm("Are you sure you want to drop this player registration document from MongoDB?")) {
+                fetch(`${API_URL}/${id}`, { method: "DELETE" })
+                .then(res => res.json())
+                .then(data => {
+                    alert(data.message);
+                    fetchMongoRecords();
+                });
+            }
+        }
+    </script>
+</body>
+</html>

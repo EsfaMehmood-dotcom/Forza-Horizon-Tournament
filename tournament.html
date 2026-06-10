@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Horizon Festival - Tournament Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+    <div class="logo">HORIZON FESTIVAL</div>
+    <nav>
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="menu.html" class="nav-link">Game Menu</a>
+        <a href="schedule.html" class="nav-link">Schedule</a>
+        <a href="players.html" class="nav-link">Drivers</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+        <a href="signup.html" class="nav-link">Sign Up</a>
+        <a href="login.html" class="nav-link">Login</a>
+        <a href="leaderboard.html" class="nav-link">Leaderboard</a>
+        <a href="tournament.html" class="nav-link">Tournament</a>
+        <a href="settings.html" class="nav-link">Settings</a>
+        <a href="admin.html" class="nav-link">Admin Panel</a>
+       
+    </nav>
+</header>
+    <h1 class="main-title">TOURNAMENT REGISTRATION</h1>
+
+    <div class="menu-container form-container" style="max-width: 500px; margin: 0 auto; padding: 30px;">
+        <h3 style="color: #ff0055; margin-top: 0;">DRIVER ENTRY SHEET (FEE: 500 PKR)</h3>
+        <hr style="border-color: rgba(255,255,255,0.05); margin-bottom: 20px;">
+        
+        <form id="regForm" onsubmit="submitRegistration(event)">
+            <input type="text" id="name" placeholder="Driver Full Name" required style="width:100%; margin-bottom:15px;">
+            <input type="text" id="gameId" placeholder="In-Game Character ID" required style="width:100%; margin-bottom:15px;">
+            <input type="text" id="teamName" placeholder="Team Grid Name" required style="width:100%; margin-bottom:15px;">
+            
+            <label style="color: var(--sub-text); font-size: 12px; display: block; margin-bottom: 5px;">MOCK PAYMENT METHOD</label>
+            <select id="paymentMethod" class="form-select" style="width: 100%; margin-bottom: 25px; background: rgba(0,0,0,0.4); color: white;">
+                <option value="JazzCash">JazzCash (Demo)</option>
+                <option value="EasyPaisa">EasyPaisa (Demo)</option>
+                <option value="USDT Wallet">USDT Crypto Address</option>
+            </select>
+
+            <button type="submit" class="btn next" style="width: 100%;">[ PROCESS SECURE GATEWAY ]</button>
+        </form>
+    </div>
+
+    <script src="theme.js"></script>
+    <script>
+        function submitRegistration(e) {
+            e.preventDefault();
+            const payload = {
+                name: document.getElementById("name").value,
+                gameId: document.getElementById("gameId").value,
+                teamName: document.getElementById("teamName").value,
+                paymentMethod: document.getElementById("paymentMethod").value
+            };
+
+            fetch("http://localhost:3000/api/tournaments", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload)
+            })
+            .then(res => res.json())
+            .then(data => {
+                alert(`${data.message}\nPayment Mode: ${data.record.paymentMethod}\nStatus: ${data.record.paymentStatus}`);
+                document.getElementById("regForm").reset();
+            })
+            .catch(err => alert("Backend offline configuration issue."));
+        }
+    </script>
+    <script src="script.js"></script>
+    <script src="theme.js"></script>
+</body>
+</html>

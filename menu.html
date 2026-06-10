@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forza Horizon 5 - Game Menu</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="menu-bg">
+
+  <header class="navbar">
+    <div class="logo">HORIZON FESTIVAL</div>
+    <nav>
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="menu.html" class="nav-link">Game Menu</a>
+        <a href="schedule.html" class="nav-link">Schedule</a>
+        <a href="players.html" class="nav-link">Drivers</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+        <a href="signup.html" class="nav-link">Sign Up</a>
+        <a href="login.html" class="nav-link">Login</a>
+        <a href="leaderboard.html" class="nav-link">Leaderboard</a>
+        <a href="tournament.html" class="nav-link">Tournament</a>
+        <a href="settings.html" class="nav-link">Settings</a>
+        <a href="admin.html" class="nav-link">Admin Panel</a>
+        
+</header>
+    <div class="menu-container">
+        <h1 class="menu-title">HORIZON MENU</h1>
+
+        <div class="input-group">
+            <input type="text" placeholder="PLAYER NAME" required>
+            <input type="number" placeholder="CURRENT SCORE" required>
+        </div>
+
+        <div class="menu-buttons">
+            <button class="btn load">LOAD GAME</button>
+            <button class="btn settings">SETTINGS</button>
+            <button class="btn back" onclick="goBack()">BACK TO HUB</button>
+        </div>
+    </div>
+
+    <script>
+        function goBack() {
+            window.location.href = "index.html";
+        }
+    </script>
+     <script src="theme.js"></script>
+
+</body>
+</html>

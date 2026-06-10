@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forza Horizon 5 - Hub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<header class="navbar">
+    <div class="logo">HORIZON FESTIVAL</div>
+    <nav>
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="menu.html" class="nav-link">Game Menu</a>
+        <a href="schedule.html" class="nav-link">Schedule</a>
+        <a href="players.html" class="nav-link">Drivers</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+        <a href="signup.html" class="nav-link">Sign Up</a>
+        <a href="login.html" class="nav-link">Login</a>
+        <a href="leaderboard.html" class="nav-link">Leaderboard</a>
+        <a href="tournament.html" class="nav-link">Tournament</a>
+        <a href="settings.html" class="nav-link">Settings</a>
+        <a href="admin.html" class="nav-link">Admin Panel</a>
+       
+</header>
+
+<div id="chat-widget" style="position: fixed; bottom: 20px; right: 20px; z-index: 2000; font-family: sans-serif;">
+    <button id="chat-btn" onclick="toggleChatBox()" style="background: linear-gradient(135deg, #ff0055, #ff5500); color: white; border: none; width: 60px; height: 60px; border-radius: 50%; cursor: pointer; font-size: 24px; box-shadow: 0 4px 15px rgba(255,0,85,0.4); display: flex; align-items: center; justify-content: center; outline: none;">💬</button>
+    
+    <div id="chat-box" style="display: none; width: 320px; height: 430px; background: #12121c; border: 1px solid #ff0055; border-radius: 16px; position: absolute; bottom: 75px; right: 0; box-shadow: 0 10px 25px rgba(0,0,0,0.5); overflow: hidden; flex-direction: column;">
+        <div style="background: #ff0055; color: white; padding: 15px; font-weight: bold; font-size: 14px; display: flex; justify-content: space-between; align-items: center;">
+            <span>🛠️ HORIZON AI SUPPORT</span>
+            <span onclick="toggleChatBox()" style="cursor: pointer; font-size: 16px;">❌</span>
+        </div>
+        
+        <div id="chat-logs" style="flex-grow: 1; padding: 15px; overflow-y: auto; color: #d1d1e0; font-size: 13px; line-height: 1.4; display: flex; flex-direction: column; gap: 8px;">
+            <p style="margin: 0; background: rgba(255,255,255,0.05); padding: 8px; border-radius: 8px;"><b>AI:</b> Welcome racer! You can type your query or click on any suggestion below:</p>
+        </div>
+
+        <div id="chat-suggestions" style="padding: 10px 15px; display: flex; flex-wrap: wrap; gap: 6px; background: rgba(255, 255, 255, 0.02); border-top: 1px solid rgba(255,255,255,0.05);">
+            <button onclick="suggestQuestion('View Race Schedule')" style="background: rgba(0, 240, 255, 0.1); color: #00f0ff; border: 1px solid #00f0ff; padding: 5px 10px; border-radius: 20px; font-size: 11px; cursor: pointer; transition: all 0.2s;">📅 View Schedule</button>
+            <button onclick="suggestQuestion('How to Register')" style="background: rgba(0, 240, 255, 0.1); color: #00f0ff; border: 1px solid #00f0ff; padding: 5px 10px; border-radius: 20px; font-size: 11px; cursor: pointer; transition: all 0.2s;">📝 How to Register</button>
+            <button onclick="suggestQuestion('Check Player Limit')" style="background: rgba(255, 0, 85, 0.1); color: #ff0055; border: 1px solid #ff0055; padding: 5px 10px; border-radius: 20px; font-size: 11px; cursor: pointer; transition: all 0.2s;">🚫 Player Limit</button>
+        </div>
+
+        <div style="padding: 10px; display: flex; border-top: 1px solid rgba(255,255,255,0.1);">
+            <input type="text" id="chat-input" placeholder="Type a command..." style="flex-grow: 1; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); padding: 8px; border-radius: 8px; color: white; font-size: 13px; outline: none;">
+            <button onclick="sendBotMessage()" style="background: #00f0ff; color: #12121c; border: none; padding: 0 12px; margin-left: 5px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 12px;">SEND</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // 1. Fixed Open/Close Toggle Function
+    function toggleChatBox() {
+        const chatBox = document.getElementById('chat-box');
+        // Agar display flex hy to none kar do, warna flex kar do
+        if (chatBox.style.display === 'flex') {
+            chatBox.style.display = 'none';
+        } else {
+            chatBox.style.display = 'flex';
+        }
+    }
+
+    // 2. Function to handle suggestion button clicks
+    function suggestQuestion(questionText) {
+        processBotResponse(questionText);
+    }
+
+    // 3. Function to handle typed input send
+    function sendBotMessage() {
+        const chatInput = document.getElementById('chat-input');
+        let text = chatInput.value.trim();
+        if(!text) return;
+        processBotResponse(text);
+        chatInput.value = ""; // Clear input
+    }
+
+    // 4. Central response processing engine
+    function processBotResponse(userInput) {
+        const chatLogs = document.getElementById('chat-logs');
+        
+        // Render User Text inside Logs
+        chatLogs.innerHTML += `<p style="margin: 0; text-align: right; color: #00f0ff;"><b>You:</b> ${userInput}</p>`;
+        
+        let msg = userInput.toLowerCase();
+        let reply = "Sorry, I didn't get that. Try asking about 'schedule', 'register', or 'player limit'.";
+
+        // Response Logic Rules
+        if(msg.includes('schedule') || msg.includes('time') || msg.includes('view race')) {
+            reply = "🏁 The Grand Final of 'The Goliath' route is scheduled for June 14 at 21:00 PKT!";
+        } else if(msg.includes('register') || msg.includes('join') || msg.includes('how to')) {
+            reply = "📝 Head over to the 'Tournament' or 'Register' tab in the navbar to secure your grid position.";
+        } else if(msg.includes('max') || msg.includes('slots') || msg.includes('limit') || msg.includes('player')) {
+            reply = "🚫 The tournament lobby strictly accepts a maximum limit of 10 drivers.";
+        }
+
+        // Delay bot reply for realism
+        setTimeout(() => {
+            chatLogs.innerHTML += `<p style="margin: 0; background: rgba(255,255,255,0.05); padding: 8px; border-radius: 8px;"><b>AI:</b> ${reply}</p>`;
+            chatLogs.scrollTop = chatLogs.scrollHeight;
+        }, 400);
+    }
+
+    // Allow Enter key to send message too
+    document.getElementById('chat-input').addEventListener("keyup", function(event) {
+        if (event.key === "Enter") {
+            sendBotMessage();
+        }
+    });
+</script>
+<body>
+
+    <h1 class="main-title">FORZA HORIZON 5</h1>
+
+    <div class="container">
+
+        <div class="box">
+            <h2>GAME INTRODUCTION</h2>
+            <p>
+                Forza Horizon 5 is an ultimate open-world racing adventure set across the vibrant and ever-evolving landscapes of Mexico. Featuring limitless, driving action in hundreds of the world's greatest cars.
+            </p>
+        </div>
+
+        <div class="box">
+            <h2>GAME INSPIRATIONS & BACKDROP STORY</h2>
+            <p>
+                The game is deeply inspired by real-world car culture, festival vibes, and Mexico's diverse environments—ranging from living deserts and lush jungles to historic cities and an active volcano.
+            </p>
+        </div>
+
+        <div class="box prompt-box">
+            <h2>AI BACKGROUND ENGINE</h2>
+            <p><strong>Generation Prompt used for background.png:</strong></p>
+            <p class="prompt-text">
+                <i>
+                    "A cinematic racing scene showing a Forza Horizon 5 sports car driving
+                    on a sunset highway, motion blur, realistic lighting, mountains in background,
+                    ultra detailed, 4k game art"
+                </i>
+            </p>
+        </div>
+
+    </div>
+
+    <div class="buttons">
+        <button class="btn next" onclick="goMenu()">NEXT ZONE</button>
+        <button class="btn exit" onclick="exitGame()">EXIT GAME</button>
+    </div>
+
+    <script>
+        function goMenu() {
+            window.location.href = "menu.html";
+        }
+
+        function exitGame() {
+            alert("Thank you for visiting the Horizon Festival! Keep racing.");
+        }
+    </script>
+ <script src="theme.js"></script>
+</body>
+
+</html>

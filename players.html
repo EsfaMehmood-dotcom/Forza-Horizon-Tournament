@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forza Horizon 5 - Drivers Search Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+    <div class="logo">HORIZON FESTIVAL</div>
+    <nav>
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="menu.html" class="nav-link">Game Menu</a>
+        <a href="schedule.html" class="nav-link">Schedule</a>
+        <a href="players.html" class="nav-link">Drivers</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+        <a href="signup.html" class="nav-link">Sign Up</a>
+        <a href="login.html" class="nav-link">Login</a>
+        <a href="leaderboard.html" class="nav-link">Leaderboard</a>
+        <a href="tournament.html" class="nav-link">Tournament</a>
+        <a href="settings.html" class="nav-link">Settings</a>
+        <a href="admin.html" class="nav-link">Admin Panel</a>
+       
+    </nav>
+</header>
+
+
+    <h1 class="main-title">DRIVERS PORTAL</h1>
+
+    <div class="menu-container form-container filter-panel" style="max-width: 850px; margin-bottom: 30px; padding: 20px;">
+        <div style="display: flex; gap: 15px; flex-wrap: wrap; width: 100%; box-sizing: border-box;">
+            
+            <div style="flex: 1; min-width: 200px;">
+                <input type="text" id="searchName" placeholder="🔍 SEARCH DRIVER BY NAME..." oninput="applyFilters()" style="margin: 0; width: 100%;">
+            </div>
+            
+            <div style="flex: 1; min-width: 150px;">
+                <select id="filterGame" onchange="applyFilters()" class="form-select" style="margin: 0; width: 100%;">
+                    <option value="all">ALL GAMES</option>
+                    <option value="Forza Horizon 5">Forza Horizon 5</option>
+                    <option value="Valorant">Valorant</option>
+                    <option value="PUBG">PUBG</option>
+                </select>
+            </div>
+            
+            <div style="flex: 1; min-width: 150px;">
+                <select id="filterRank" onchange="applyFilters()" class="form-select" style="margin: 0; width: 100%;">
+                    <option value="all">ALL RANKS</option>
+                    <option value="Grandmaster">Grandmaster</option>
+                    <option value="Master">Master</option>
+                    <option value="Pro">Pro</option>
+                    <option value="Expert">Expert</option>
+                    <option value="Elite">Elite</option>
+                </select>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="playersContainer" class="grid-container"></div>
+
+    <script src="players.js"></script>
+     <script src="theme.js"></script>
+</body>
+</html>

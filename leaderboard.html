@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forza Horizon 5 - Leaderboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+    <div class="logo">HORIZON FESTIVAL</div>
+    <nav>
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="menu.html" class="nav-link">Game Menu</a>
+        <a href="schedule.html" class="nav-link">Schedule</a>
+        <a href="players.html" class="nav-link">Drivers</a>
+       <a href="contact.html" class="nav-link">Contact</a>
+        <a href="signup.html" class="nav-link">Sign Up</a>
+        <a href="login.html" class="nav-link">Login</a>
+        <a href="leaderboard.html" class="nav-link">Leaderboard</a>
+        <a href="tournament.html" class="nav-link">Tournament</a>
+        <a href="settings.html" class="nav-link">Settings</a>
+        <a href="admin.html" class="nav-link">Admin Panel</a>
+        
+    </nav>
+</header>
+
+    <h1 class="main-title">HORIZON LEADERBOARD</h1>
+
+    <div class="menu-container form-container" style="max-width: 450px; margin-bottom: 30px;">
+        <h2 style="color: #00f0ff; font-size: 18px; margin-top: 0; text-transform: uppercase; letter-spacing: 1px;">Submit Race Score</h2>
+        <form id="scoreForm">
+            <input type="text" id="playerName" placeholder="PLAYER NAME" required>
+            <input type="number" id="playerScore" placeholder="SCORE (PTS)" required>
+            <button type="submit" class="btn next form-submit-btn">SUBMIT TO LEADERBOARD</button>
+        </form>
+    </div>
+
+    <div class="container table-container" style="max-width: 700px; margin-bottom: 50px;">
+        <table class="schedule-table format-leaderboard">
+            <thead>
+                <tr>
+                    <th>Rank</th>
+                    <th>Driver Name</th>
+                    <th>Score (PTS)</th>
+                </tr>
+            </thead>
+            <tbody id="leaderboardBody">
+                </tbody>
+        </table>
+    </div>
+
+    <script>
+        const scoreForm = document.getElementById('scoreForm');
+        const leaderboardBody = document.getElementById('leaderboardBody');
+
+        // 1. Load data from LocalStorage using JSON or set empty array if none exists
+        let playersArray = JSON.parse(localStorage.getItem('horizonPlayers')) || [
+            { name: "Apex Predator", score: 9500 },
+            { name: "Neon Drift", score: 8700 },
+            { name: "Viper Strike", score: 7200 }
+        ];
+
+        // 2. Function to Render and Update the DOM Dynamically
+        function updateLeaderboardDOM() {
+            // Clear existing rows
+            leaderboardBody.innerHTML = '';
+
+            // Apply Logic: Sort the array in Descending Order (Highest score on top)
+            playersArray.sort((a, b) => b.score - a.score);
+
+            // Loop through arrays and append rows to DOM
+            playersArray.forEach((player, index) => {
+                const tr = document.createElement('tr');
+                
+                // Highlight Player on Top of the list (Rank #1)
+                if (index === 0) {
+                    tr.classList.add('top-player-row');
+                }
+
+                // Create rank display format (with crown medal for number 1)
+                const rankDisplay = index === 0 ? "👑 1st" : `${index + 1}`;
+
+                tr.innerHTML = `
+                    <td><strong>${rankDisplay}</strong></td>
+                    <td>${player.name}</td>
+                    <td><span class="score-badge">${player.score.toLocaleString()}</span></td>
+                `;
+                
+                leaderboardBody.appendChild(tr);
+            });
+        }
+
+        // 3. Form Submit Event Handling
+        scoreForm.addEventListener('submit', function(e) {
+            e.preventDefault(); // Prevent page reload
+
+            const nameInput = document.getElementById('playerName');
+            const scoreInput = document.getElementById('playerScore');
+
+            const newPlayer = {
+                name: nameInput.value.trim(),
+                score: parseInt(scoreInput.value)
+            };
+
+            // Modify array: Add new player object data
+            playersArray.push(newPlayer);
+
+            // Apply LocalStorage technique: Save updated array as a JSON String
+            localStorage.setItem('horizonPlayers', JSON.stringify(playersArray));
+
+            // Refresh DOM components in real time
+            updateLeaderboardDOM();
+
+            // Reset Input forms
+            scoreForm.reset();
+        });
+
+        // Initialize display when page loads
+        updateLeaderboardDOM();
+
+        // Sample standard structural template configuration for LootLocker Fetch endpoints
+function fetchLootLockerGlobalScores() {
+    const LOOTLOCKER_GAME_KEY = "your_game_key_here";
+    
+    // Step 1: Guest Authentication Session
+    fetch("https://api.lootlocker.io/game/v1/session/guest", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ game_key: LOOTLOCKER_GAME_KEY, player_identifier: "Racer1" })
+    })
+    .then(response => response.json())
+    .then(sessionData => {
+        const sessionToken = sessionData.session_token;
+        
+        // Step 2: Fetch Top Leaderboard records dynamically
+        return fetch("https://api.lootlocker.io/game/leaderboards/your_leaderboard_id/list?count=10", {
+            headers: { "x-session-token": sessionToken }
+        });
+    })
+    .then(res => res.json())
+    .then(data => {
+        console.log("LootLocker data successfully verified:", data);
+        // Data can be linked into your elements loop here if live keys are present
+    })
+    .catch(err => console.log("LootLocker setup simulation active. Local storage overrides active."));
+}
+    </script>
+     <script src="theme.js"></script>
+
+</body>
+</html>

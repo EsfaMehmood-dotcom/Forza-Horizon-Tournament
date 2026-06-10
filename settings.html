@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Horizon Festival - Mainframe Settings</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+    <div class="logo">HORIZON FESTIVAL</div>
+    <nav>
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="menu.html" class="nav-link">Game Menu</a>
+        <a href="schedule.html" class="nav-link">Schedule</a>
+        <a href="players.html" class="nav-link">Drivers</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+        <a href="signup.html" class="nav-link">Sign Up</a>
+        <a href="login.html" class="nav-link">Login</a>
+        <a href="leaderboard.html" class="nav-link">Leaderboard</a>
+        <a href="tournament.html" class="nav-link">Tournament</a>
+        <a href="settings.html" class="nav-link">Settings</a>
+        <a href="admin.html" class="nav-link">Admin Panel</a>
+        
+    </nav>
+</header>
+
+    <div style="height: 80px;"></div> <div class="menu-container form-container" style="max-width: 550px; padding: 40px; margin: 0 auto; text-align: left;">
+        <h1 style="font-size: 24px; letter-spacing: 2px; margin-top: 0; text-transform: uppercase; font-weight: 80px;">
+            MAINFRAME SUBSYSTEM <br><span style="color: #ff0055;" id="settingsSubtitle">SETTINGS</span>
+        </h1>
+        
+        <hr style="border: 0; border-top: 1px solid var(--border-color); margin: 20px 0;">
+
+        <p style="font-size: 13px; color: var(--sub-text); line-height: 1.6; margin-bottom: 30px;">
+            Manage core presentation settings. Adjust display suits for optimal visibility configurations across global viewports.
+        </p>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.02); padding: 20px; border-radius: 12px; border: 1px solid var(--border-color);">
+            <div>
+                <h3 style="margin: 0; font-size: 14px; text-transform: uppercase; letter-spacing: 0.5px;">Visual Interface Mode</h3>
+                <p style="margin: 5px 0 0 0; font-size: 11px; color: var(--sub-text);">Toggle between high-contrast dark space background or clean light surface media.</p>
+            </div>
+            
+            <button onclick="toggleThemePreference()" id="settingsThemeBtn" class="mainframe-toggle-btn">
+                ACTIVATE LIGHT
+            </button>
+        </div>
+
+        <div style="text-align: center; margin-top: 30px;">
+            <a href="index.html" class="btn exit" style="text-decoration: none; display: inline-block; padding: 10px 30px; font-size: 11px; font-weight: bold; letter-spacing: 1.5px;">
+                RETURN TO DASHBOARD
+            </a>
+        </div>
+    </div>
+
+    <div id="chat-widget"></div>
+
+    <script src="theme.js"></script>
+</body>
+</html>
+ 

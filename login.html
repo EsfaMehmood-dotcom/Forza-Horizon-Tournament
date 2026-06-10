@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forza Horizon 5 - Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+    <div class="logo">HORIZON FESTIVAL</div>
+    <nav>
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="menu.html" class="nav-link">Game Menu</a>
+        <a href="schedule.html" class="nav-link">Schedule</a>
+        <a href="players.html" class="nav-link">Drivers</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+        <a href="signup.html" class="nav-link">Sign Up</a>
+        <a href="login.html" class="nav-link">Login</a>
+        <a href="leaderboard.html" class="nav-link">Leaderboard</a>
+        <a href="tournament.html" class="nav-link">Tournament</a>
+        <a href="settings.html" class="nav-link">Settings</a>
+        <a href="admin.html" class="nav-link">Admin Panel</a>
+       
+    </nav>
+</header>
+    <h1 class="main-title">DRIVERS LOGIN</h1>
+
+    <div class="menu-container form-container">
+        <form id="loginForm" novalidate>
+            
+            <div class="form-group">
+                <input type="email" id="loginEmail" placeholder="EMAIL ADDRESS">
+                <div class="error-msg" id="leError"></div>
+            </div>
+
+            <div class="form-group pass-wrapper">
+                <input type="password" id="loginPassword" placeholder="PASSWORD">
+                <span id="toggleEmoji" class="eye-emoji">🙈</span>
+                <div class="error-msg" id="lpError"></div>
+            </div>
+
+            <button type="submit" class="btn next form-submit-btn">LOGIN</button>
+            <p style="font-size: 13px; margin-top: 15px;">New Driver? <a href="signup.html" style="color: #00f0ff;">Sign up here</a></p>
+        </form>
+    </div>
+
+    <script>
+        const toggleEmoji = document.getElementById('toggleEmoji');
+        const loginPassword = document.getElementById('loginPassword');
+        const loginForm = document.getElementById('loginForm');
+
+        // Password Show/Hide Feature via Emoji
+        toggleEmoji.addEventListener('click', function() {
+            if (loginPassword.type === 'password') {
+                loginPassword.type = 'text';
+                toggleEmoji.innerText = '👁️'; // Open Eye
+            } else {
+                loginPassword.type = 'password';
+                toggleEmoji.innerText = '🙈'; // Closed Eye (Monkey/Hidden style requested)
+            }
+        });
+
+        // Submit Action Validations
+        loginForm.addEventListener('submit', function(event) {
+            event.preventDefault();
+            let isValid = true;
+
+            // Reset Errors
+            document.getElementById('leError').innerText = '';
+            document.getElementById('lpError').innerText = '';
+
+            const email = document.getElementById('loginEmail').value.trim();
+            const pass = loginPassword.value;
+
+            if (!email) {
+                document.getElementById('leError').innerText = '❌ Email Address is required';
+                isValid = false;
+            }
+
+            if (!pass) {
+                document.getElementById('lpError').innerText = '❌ Password is required';
+                isValid = false;
+            }
+
+            if (isValid) {
+                alert('🚀 Authentication Successful! Accessing Horizon Grid...');
+                window.location.href = "menu.html"; // Goes to dashboard menu
+            }
+        });
+    </script>
+     <script src="theme.js"></script>
+
+</body>
+</html>
